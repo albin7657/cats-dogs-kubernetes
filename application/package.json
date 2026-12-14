@@ -4,7 +4,8 @@
   "description": "Cats vs Dogs web application for Kubernetes practical",
   "main": "app.js",
   "scripts": {
-    "start": "node app.js"
+    "start": "node app.js",
+    "test": "node test.js"
   },
   "dependencies": {
     "express": "^5.1.0"
