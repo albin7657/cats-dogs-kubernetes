@@ -1,0 +1,26 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cats-dogs-maintenance
+spec:
+  schedule: "*/1 * * * *"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            app: cats-dogs-maintenance
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: maintenance
+              image: albinaaby2004/cats-dogs:v2
+              command:
+                - node
+                - -e
+                - |
+                  console.log("Cats vs Dogs scheduled maintenance started.");
+                  console.log("Cleaning temporary application data...");
+                  console.log("Maintenance completed successfully.");

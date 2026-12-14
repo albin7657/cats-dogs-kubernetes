@@ -1,0 +1,26 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: cats-dogs-background-job
+spec:
+  backoffLimit: 2
+
+  template:
+    metadata:
+      labels:
+        app: cats-dogs-job
+
+    spec:
+      restartPolicy: Never
+
+      containers:
+        - name: background-task
+          image: albinaaby2004/cats-dogs:v2
+
+          command:
+            - node
+            - -e
+            - |
+              console.log("Cats vs Dogs background task started.");
+              console.log("Processing application data...");
+              console.log("Background task completed successfully.");

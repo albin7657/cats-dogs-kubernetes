@@ -1,0 +1,18 @@
+replicaCount: 2
+
+image:
+  repository: albinaaby2004/cats-dogs
+  tag: v2
+  pullPolicy: IfNotPresent
+
+service:
+  type: NodePort
+  port: 80
+  targetPort: 3000
+  nodePort: 30082
+
+config:
+  appEnv: production
+  logLevel: info
+  maxItems: "100"
+  message: "Cats vs Dogs Helm Upgrade Successful"

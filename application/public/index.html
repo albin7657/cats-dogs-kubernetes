@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cats vs Dogs</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>🐱 Cats vs Dogs 🐶</h1>
+    <p class="subtitle">Kubernetes Deployment Demo</p>
+
+    <section class="animals">
+      <div class="animal-card">
+        <div class="emoji">🐱</div>
+        <h2>Cats</h2>
+        <button onclick="chooseAnimal('Cat')">Choose Cat</button>
+      </div>
+
+      <div class="animal-card">
+        <div class="emoji">🐶</div>
+        <h2>Dogs</h2>
+        <button onclick="chooseAnimal('Dog')">Choose Dog</button>
+      </div>
+    </section>
+
+    <div id="result">Choose an animal above</div>
+
+    <section class="status">
+      <p>Application Status: <strong>Running</strong></p>
+      <p>Version: <strong id="version">Loading...</strong></p>
+      <p>Platform: <strong>Kubernetes</strong></p>
+    </section>
+  </main>
+
+  <script>
+    function chooseAnimal(animal) {
+      document.getElementById("result").innerText =
+        `You selected ${animal}! 🎉`;
+    }
+
+    fetch("/api/info")
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById("version").innerText = data.version;
+      })
+      .catch(() => {
+        document.getElementById("version").innerText = "Unknown";
+      });
+  </script>
+</body>
+</html>

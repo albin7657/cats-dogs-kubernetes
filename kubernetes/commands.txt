@@ -1,0 +1,120 @@
+PART 1(a) COMMANDS
+
+IMPORTANT:
+Replace YOUR_DOCKERHUB_USERNAME with your Docker Hub username.
+
+1. LOCAL APPLICATION
+--------------------
+cd application
+npm install
+npm start
+
+Open:
+http://localhost:3000
+
+
+2. DOCKER
+---------
+docker build -t cats-dogs:v1 .
+docker run -d --name cats-dogs-v1 -p 3000:3000 cats-dogs:v1
+
+docker ps
+
+Open:
+http://localhost:3000
+
+Login:
+docker login
+
+Tag:
+docker tag cats-dogs:v1 YOUR_DOCKERHUB_USERNAME/cats-dogs:v1
+
+Push:
+docker push YOUR_DOCKERHUB_USERNAME/cats-dogs:v1
+
+
+3. START MINIKUBE
+-----------------
+minikube start
+kubectl get nodes
+
+
+4. KUBERNETES DEPLOYMENT - 2 REPLICAS
+--------------------------------------
+Edit cats-dogs-deployment.yaml and replace:
+YOUR_DOCKERHUB_USERNAME
+
+Apply:
+kubectl apply -f cats-dogs-deployment.yaml
+kubectl apply -f cats-dogs-service.yaml
+
+Verify:
+kubectl get deployments
+kubectl get pods
+kubectl get services
+
+
+5. SCALE FROM 2 TO 4
+--------------------
+kubectl scale deployment cats-dogs --replicas=4
+
+Verify:
+kubectl get deployment cats-dogs
+kubectl get pods
+
+
+6. BUILD VERSION 2
+------------------
+In application/Dockerfile change:
+
+ENV APP_VERSION=v1
+
+to:
+
+ENV APP_VERSION=v2
+
+Also change the visible subtitle in public/index.html if desired.
+
+Build:
+docker build -t cats-dogs:v2 .
+
+Tag:
+docker tag cats-dogs:v2 YOUR_DOCKERHUB_USERNAME/cats-dogs:v2
+
+Push:
+docker push YOUR_DOCKERHUB_USERNAME/cats-dogs:v2
+
+
+7. ROLLING UPDATE
+-----------------
+kubectl set image deployment/cats-dogs cats-dogs=YOUR_DOCKERHUB_USERNAME/cats-dogs:v2
+
+Watch:
+kubectl rollout status deployment/cats-dogs
+
+Verify:
+kubectl get pods
+kubectl get deployments
+kubectl rollout history deployment/cats-dogs
+
+
+8. ACCESS APPLICATION
+---------------------
+For Minikube:
+minikube service cats-dogs-service
+
+Or:
+minikube ip
+
+Then open:
+http://MINIKUBE_IP:30080
+
+
+9. USEFUL VERIFICATION COMMANDS
+-------------------------------
+kubectl describe deployment cats-dogs
+kubectl describe service cats-dogs-service
+kubectl logs <pod-name>
+
+Optional rollback:
+kubectl rollout undo deployment/cats-dogs
